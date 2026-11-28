@@ -139,7 +139,13 @@ $holidays = Holidays::for('pt', year: 2024, region: 'PT-1106')->get(); // Lisboa
 
 All 308 municipalities are supported. These are municipal DICO codes, not ISO 3166-2 district codes. Without a region, only national holidays are returned. Holidays applying to the whole autonomous region of Madeira or the Azores are not currently included.
 
-Countries that support regions: Australia, Bosnia and Herzegovina, Brazil, France, Germany, Malaysia, Portugal, Spain, Switzerland.
+Canada uses ISO 3166-2 codes for its provinces and territories (`CA-ON`, `CA-QC`, `CA-BC`, ...). With a region, you get that province's or territory's statutory holidays as listed in its employment standards legislation. Without a region, you get the Canada-wide list:
+
+```php
+$holidays = Holidays::for('ca', year: 2024, region: 'CA-ON')->get();
+```
+
+Countries that support regions: Australia, Bosnia and Herzegovina, Brazil, Canada, France, Germany, Malaysia, Portugal, Spain, Switzerland.
 
 ### Determining if a date is a holiday
 
