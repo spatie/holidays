@@ -34,6 +34,8 @@ composer require spatie/holidays
 
 This package requires PHP 8.4+.
 
+Korean holidays (`kr`) require ICU 53 or newer for the Korean lunar calendar. You can check your ICU version with `php -r 'echo INTL_ICU_VERSION;'`.
+
 ## Supported countries
 
 We support the countries listed in [this directory](https://github.com/spatie/holidays/tree/main/src/Countries). If you want to add a country, please create a pull request. See [Adding a new country](#adding-a-new-country) for a guide.
