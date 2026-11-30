@@ -2,15 +2,26 @@
 
 namespace Spatie\Holidays\Tests;
 
-use Spatie\Holidays\Countries\Belgium;
+use Spatie\Holidays\Holidays;
 
 it('can calculate orthodox easter', function (int $year, string $date) {
-    $country = Belgium::make();
+    $holidays = Holidays::for(country: 'ro', year: $year)->get();
 
-    $easter = invade($country)->orthodoxEaster($year);
+    $easter = findDate($holidays, 'Paștele');
 
     expect($easter->format('Y-m-d'))->toBe($date);
 })->with([
+    [1582, '1582-04-25'],
+    [1583, '1583-04-10'],
+    [1599, '1599-04-18'],
+    [1600, '1600-04-02'],
+    [1699, '1699-04-19'],
+    [1700, '1700-04-11'],
+    [1799, '1799-04-28'],
+    [1800, '1800-04-20'],
+    [1850, '1850-05-05'],
+    [1899, '1899-04-30'],
+    [1900, '1900-04-22'],
     [1997, '1997-04-27'],
     [1998, '1998-04-19'],
     [1999, '1999-04-11'],
@@ -44,4 +55,14 @@ it('can calculate orthodox easter', function (int $year, string $date) {
     [2027, '2027-05-02'],
     [2028, '2028-04-16'],
     [2029, '2029-04-08'],
+    [2099, '2099-04-12'],
+    [2100, '2100-05-02'],
+    [2101, '2101-04-24'],
+    [2199, '2199-04-21'],
+    [2200, '2200-04-06'],
+    [2299, '2299-04-23'],
+    [2300, '2300-04-15'],
+    [2399, '2399-05-02'],
+    [2400, '2400-04-16'],
+    [2401, '2401-05-06'],
 ]);
