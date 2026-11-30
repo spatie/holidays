@@ -2,6 +2,17 @@
 
 All notable changes to `holidays` will be documented in this file.
 
+## 2.9.4 - 2026-11-30
+
+### Fixes
+
+- Use ICU's Korean lunar calendar for Korean holidays, correcting Seollal, Buddha's Birthday and Chuseok when their dates differ from the Chinese calendar. Includes regression tests and a README note that Korean holidays require ICU 53 or newer. (#361)
+- Correct Orthodox Easter dates before 1900 and after 2099 by accounting for the changing Julian-to-Gregorian calendar offset. Includes century-boundary regression tests. (#362, #363)
+
+This patch is based on 2.9.3 and contains only these fixes and their tests and documentation. Other unreleased changes on main, including the Greece country-code change from `el` to `gr`, are not included.
+
+**Full diff:** https://github.com/spatie/holidays/compare/2.9.3...2.9.4
+
 ## 2.9.3 - 2026-11-18
 
 ### Fixed
