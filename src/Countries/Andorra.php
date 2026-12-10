@@ -21,7 +21,7 @@ class Andorra extends Country
             Holiday::national('Assumpció', "{$year}-08-15"),
             Holiday::national('Mare de Déu de Meritxell', "{$year}-09-08"),
             Holiday::national('Tots Sants', "{$year}-11-01"),
-            Holiday::national('Immaculada Concepció', "{$year}-11-08"),
+            Holiday::national('Immaculada Concepció', "{$year}-12-08"),
             Holiday::national('Nadal', "{$year}-12-25"),
             Holiday::national('Sant Esteve', "{$year}-12-26"),
         ], $this->variableHolidays($year));
