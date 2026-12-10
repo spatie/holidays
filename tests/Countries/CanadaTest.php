@@ -81,6 +81,13 @@ it('only includes provincial truth and reconciliation days from the year they we
         ->and(Holidays::for('ca', year: 2023, region: 'CA-BC')->isHoliday('2023-09-30'))->toBeTrue();
 });
 
+it('only includes territorial holidays from the year they became general holidays', function () {
+    expect(Holidays::for('ca', year: 2019, region: 'CA-NU')->isHoliday('2019-07-09'))->toBeFalse()
+        ->and(Holidays::for('ca', year: 2020, region: 'CA-NU')->isHoliday('2020-07-09'))->toBeTrue()
+        ->and(Holidays::for('ca', year: 2016, region: 'CA-YT')->isHoliday('2016-06-21'))->toBeFalse()
+        ->and(Holidays::for('ca', year: 2017, region: 'CA-YT')->isHoliday('2017-06-21'))->toBeTrue();
+});
+
 it('calls july 1 memorial day in newfoundland and labrador', function () {
     $holidays = Holidays::for('ca', year: 2026, region: 'CA-NL')->get();
 

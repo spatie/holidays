@@ -153,7 +153,7 @@ class Canada extends Country implements HasRegions
             // https://www.gov.nu.ca/en/employment-training-and-career-development/labour-and-employment-standards-nunavut
             'CA-NU' => [
                 $victoriaDay,
-                $regional('Nunavut Day', "{$year}-07-09"),
+                ...($year >= 2020 ? [$regional('Nunavut Day', "{$year}-07-09")] : []),
                 $regional('Civic Holiday', $firstMondayOfAugust),
                 ...$truthAndReconciliation(2022),
                 $thanksgiving,
@@ -194,7 +194,7 @@ class Canada extends Country implements HasRegions
             // https://yukon.ca/en/find-yukon-statutory-holiday
             'CA-YT' => [
                 $victoriaDay,
-                $regional('National Indigenous Peoples Day', "{$year}-06-21"),
+                ...($year >= 2017 ? [$regional('National Indigenous Peoples Day', "{$year}-06-21")] : []),
                 $regional('Discovery Day', CarbonImmutable::parse("third monday of August {$year}")),
                 ...$truthAndReconciliation(2023),
                 $thanksgiving,
