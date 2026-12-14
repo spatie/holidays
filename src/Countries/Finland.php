@@ -56,7 +56,7 @@ class Finland extends Country
             Holiday::national('Juhannuspäivä', $midsummerDay->day > 26
                 ? $midsummerDay->subWeek()
                 : $midsummerDay),
-            Holiday::national('Pyhäinpäivä', CarbonImmutable::createFromDate($year, 10, 31)
+            Holiday::national('Pyhäinpäivä', CarbonImmutable::createFromDate($year, 10, 30)
                 ->next(CarbonInterface::SATURDAY)->toImmutable()),
         ];
     }

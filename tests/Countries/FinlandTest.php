@@ -30,3 +30,11 @@ it('can get finnish holidays in swedish', function () {
     expect(formatDates($holidays))->toMatchSnapshot();
 
 });
+
+it('calculates All Saints\' Day', function (int $year, string $date) {
+    expect(Holidays::for(country: 'fi', year: $year)->getName($date))->toBe('Pyhäinpäivä');
+})->with([
+    [2026, '2026-10-31'],
+    [2025, '2025-11-01'],
+    [2027, '2027-11-06'],
+]);
