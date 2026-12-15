@@ -2,6 +2,16 @@
 
 All notable changes to `holidays` will be documented in this file.
 
+## 2.9.5 - 2026-12-15
+
+### Fixes
+
+- Correct Andorra's Immaculate Conception holiday from November 8 to December 8, matching the [Andorran government's official calendar](https://www.govern.ad/ca/w/s-aprova-el-calendari-laboral-per-al-2026). Includes regression coverage for 2024, 2025 and 2026 through the holiday list, name lookup and holiday lookup. (#365, #367)
+
+This patch is based on 2.9.4 and contains only the Andorra fix and its tests. Other unreleased changes on main, including Greece's country-code change from `el` to `gr`, are not included.
+
+**Full diff:** https://github.com/spatie/holidays/compare/2.9.4...2.9.5
+
 ## 2.9.4 - 2026-11-30
 
 ### Fixes
@@ -206,7 +216,7 @@ No breaking changes. This bugfix release intentionally excludes the unrelated Gr
 
 ### What's Changed
 
-* Update pestphp/pest requirement from ^4.0 to ^5.0 by @dependabot[bot] in https://github.com/spatie/holidays/pull/338
+* Update pestphp/pest requirement from ^4.0 to ^5.0 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/338
 * Add Hong Kong Public Holidays by @littpi in https://github.com/spatie/holidays/pull/339
 
 ### New Contributors
@@ -219,7 +229,7 @@ No breaking changes. This bugfix release intentionally excludes the unrelated Gr
 
 ### What's Changed
 
-* Bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/spatie/holidays/pull/333
+* Bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/333
 * Add Bulgarian public holidays by @piruzmand in https://github.com/spatie/holidays/pull/336
 * update new holidays in Nicaragua by @calonzolg in https://github.com/spatie/holidays/pull/337
 
@@ -257,7 +267,7 @@ No breaking changes. This bugfix release intentionally excludes the unrelated Gr
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/spatie/holidays/pull/329
+* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/329
 * Ethiopian holidays with locale. by @alazark94 in https://github.com/spatie/holidays/pull/330
 
 ### New Contributors
@@ -324,7 +334,7 @@ Upgrade guide: https://github.com/spatie/holidays/blob/main/UPGRADING.md#from-v1
 * V2: Improve Islamic calendar contracts by @Nielsvanpach in https://github.com/spatie/holidays/pull/322
 * V2: Extend API functionalities by @Nielsvanpach in https://github.com/spatie/holidays/pull/323
 * Fix: remove 'Deň boja za slobodu a demokraciu' Slovakia holiday for 2025+ and add test case by @damianchojnacki in https://github.com/spatie/holidays/pull/324
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/spatie/holidays/pull/326
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/326
 * V2: Architectural rewrite by @Nielsvanpach in https://github.com/spatie/holidays/pull/309
 
 ### New Contributors
@@ -337,8 +347,8 @@ Upgrade guide: https://github.com/spatie/holidays/blob/main/UPGRADING.md#from-v1
 
 ### What's Changed
 
-* Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/spatie/holidays/pull/299
-* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/spatie/holidays/pull/304
+* Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/299
+* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/304
 * Add Iceland holidays by @mikktol in https://github.com/spatie/holidays/pull/306
 * add 75th anniversary of the uprising in the GDR in 2028 for Berlin by @arnebr in https://github.com/spatie/holidays/pull/302
 * Remove duplicate snapshot by @xHeaven in https://github.com/spatie/holidays/pull/301
@@ -412,7 +422,7 @@ Upgrade guide: https://github.com/spatie/holidays/blob/main/UPGRADING.md#from-v1
 
 ### What's Changed
 
-* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/spatie/holidays/pull/290
+* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/290
 * fix: updated InvalidYear exception by @fabkho in https://github.com/spatie/holidays/pull/280
 
 ### New Contributors
@@ -425,11 +435,11 @@ Upgrade guide: https://github.com/spatie/holidays/blob/main/UPGRADING.md#from-v1
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot[bot] in https://github.com/spatie/holidays/pull/274
-* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot[bot] in https://github.com/spatie/holidays/pull/281
-* Bump actions/checkout from 4 to 5 by @dependabot[bot] in https://github.com/spatie/holidays/pull/283
+* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/274
+* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/281
+* Bump actions/checkout from 4 to 5 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/283
 * ci: add tests for PHP 8.4 by @Chris53897 in https://github.com/spatie/holidays/pull/287
-* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot[bot] in https://github.com/spatie/holidays/pull/278
+* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/278
 * Add 2 missing Slovenian holidays by @aljazromih in https://github.com/spatie/holidays/pull/276
 * Add English translation for Dutch holidays by @ericwoude in https://github.com/spatie/holidays/pull/277
 * fix: invalid historical date for `Slovakia` country by @patressz in https://github.com/spatie/holidays/pull/284
