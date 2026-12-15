@@ -22,5 +22,7 @@ it('celebrates the Immaculate Conception on December 8 instead of November 8', f
 
     expect(findDate($holidays->get(), 'Immaculada Concepció')?->format('Y-m-d'))->toBe("{$year}-12-08")
         ->and($holidays->getName("{$year}-12-08"))->toBe('Immaculada Concepció')
+        ->and($holidays->isHoliday("{$year}-12-08"))->toBeTrue()
+        ->and($holidays->getName("{$year}-11-08"))->toBeNull()
         ->and($holidays->isHoliday("{$year}-11-08"))->toBeFalse();
 })->with([2024, 2025, 2026]);
