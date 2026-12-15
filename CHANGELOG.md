@@ -2,6 +2,16 @@
 
 All notable changes to `holidays` will be documented in this file.
 
+## 2.9.6 - 2026-12-15
+
+### Fixes
+
+- Correct Finland's All Saints' Day when October 31 falls on a Saturday, including 2026. The holiday is the Saturday between October 31 and November 6, as specified by the [University of Helsinki Almanac Office](https://almanakka.helsinki.fi/en/flag-days-and-holidays). Regression tests cover October 31, November 1 and November 6 through the holiday list, name lookup and holiday lookup, and reject an adjacent Saturday. (#366)
+
+This patch is based on 2.9.5 and contains only the Finland fix and its tests. Other unreleased changes on main, including Greece's country-code change from `el` to `gr`, are not included.
+
+**Full diff:** https://github.com/spatie/holidays/compare/2.9.5...2.9.6
+
 ## 2.9.5 - 2026-12-15
 
 ### Fixes
