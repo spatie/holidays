@@ -85,7 +85,18 @@ it('only includes territorial holidays from the year they became general holiday
     expect(Holidays::for('ca', year: 2019, region: 'CA-NU')->isHoliday('2019-07-09'))->toBeFalse()
         ->and(Holidays::for('ca', year: 2020, region: 'CA-NU')->isHoliday('2020-07-09'))->toBeTrue()
         ->and(Holidays::for('ca', year: 2016, region: 'CA-YT')->isHoliday('2016-06-21'))->toBeFalse()
-        ->and(Holidays::for('ca', year: 2017, region: 'CA-YT')->isHoliday('2017-06-21'))->toBeTrue();
+        ->and(Holidays::for('ca', year: 2017, region: 'CA-YT')->isHoliday('2017-06-21'))->toBeTrue()
+        ->and(Holidays::for('ca', year: 2001, region: 'CA-NT')->isHoliday('2001-06-21'))->toBeFalse()
+        ->and(Holidays::for('ca', year: 2002, region: 'CA-NT')->isHoliday('2002-06-21'))->toBeTrue();
+});
+
+it('moves canada day to july 2 when july 1 is a sunday in the regional calendars', function () {
+    $quebec = Holidays::for('ca', year: 2018, region: 'CA-QC');
+
+    expect($quebec->getName('2018-07-02'))->toBe('Canada Day')
+        ->and($quebec->isHoliday('2018-07-01'))->toBeFalse()
+        ->and(Holidays::for('ca', year: 2019, region: 'CA-QC')->getName('2019-07-01'))->toBe('Canada Day')
+        ->and(Holidays::for('ca', year: 2018)->getName('2018-07-01'))->toBe('Canada Day');
 });
 
 it('calls july 1 memorial day in newfoundland and labrador', function () {

@@ -83,8 +83,9 @@ class Canada extends Country implements HasRegions
         $holidays = [
             Holiday::national("New Year's Day", "{$year}-01-01"),
             Holiday::national('Good Friday', $this->easter($year)->subDays(2)),
+            // The federal Holidays Act moves Canada Day to July 2 when July 1 is a Sunday.
             // Newfoundland and Labrador observes July 1 as Memorial Day.
-            Holiday::national($region === 'CA-NL' ? 'Memorial Day' : 'Canada Day', "{$year}-07-01"),
+            Holiday::national($region === 'CA-NL' ? 'Memorial Day' : 'Canada Day', $this->canadaDay($year)),
             Holiday::national('Labour Day', CarbonImmutable::parse("first monday of September {$year}")),
             Holiday::national('Christmas Day', "{$year}-12-25"),
         ];
@@ -144,7 +145,7 @@ class Canada extends Country implements HasRegions
             // https://www.ece.gov.nt.ca/en/services/employment-standards/frequently-asked-questions
             'CA-NT' => [
                 $victoriaDay,
-                $regional('National Indigenous Peoples Day', "{$year}-06-21"),
+                ...($year >= 2002 ? [$regional('National Indigenous Peoples Day', "{$year}-06-21")] : []),
                 $regional('Civic Holiday', $firstMondayOfAugust),
                 ...$truthAndReconciliation(2022),
                 $thanksgiving,
@@ -204,6 +205,13 @@ class Canada extends Country implements HasRegions
         };
 
         return array_merge($holidays, $regionHolidays);
+    }
+
+    protected function canadaDay(int $year): CarbonImmutable
+    {
+        $julyFirst = $this->createDate('Y-m-d', "{$year}-07-01")->startOfDay();
+
+        return $julyFirst->isSunday() ? $julyFirst->addDay() : $julyFirst;
     }
 
     // The Monday preceding May 25
