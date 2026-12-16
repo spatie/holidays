@@ -72,13 +72,13 @@ it('can calculate orthodox easter', function (int $year, string $date) {
     [2401, '2401-05-06'],
 ]);
 
-it('calculates easter at midnight whatever the current time', function (string $country, string $name) {
+it('calculates easter at midnight whatever the current time', function (string $country, string $name, string $date) {
     CarbonImmutable::setTestNow('2024-01-01 14:30:00');
 
     $easter = findDate(Holidays::for(country: $country, year: 2024)->get(), $name);
 
-    expect($easter?->format('Y-m-d H:i:s'))->toStartWith('2024-')->toEndWith(' 00:00:00');
+    expect($easter?->format('Y-m-d H:i:s'))->toBe($date);
 })->with([
-    'orthodox' => ['ro', 'Paștele'],
-    'western' => ['nl', 'Eerste paasdag'],
+    'orthodox' => ['ro', 'Paștele', '2024-05-05 00:00:00'],
+    'western' => ['nl', 'Eerste paasdag', '2024-03-31 00:00:00'],
 ]);
