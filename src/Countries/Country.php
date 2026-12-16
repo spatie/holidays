@@ -218,7 +218,9 @@ abstract class Country
 
     protected function createDate(string $format, string $date): CarbonImmutable
     {
-        $result = CarbonImmutable::createFromFormat($format, $date);
+        // `!` resets the fields missing from the format, so the date is at midnight
+        // instead of taking the current time of day.
+        $result = CarbonImmutable::createFromFormat('!'.$format, $date);
 
         if ($result === null) {
             throw new \RuntimeException("Invalid date format: {$date}");
