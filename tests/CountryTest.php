@@ -2,7 +2,12 @@
 
 namespace Spatie\Holidays\Tests;
 
+use Carbon\CarbonImmutable;
 use Spatie\Holidays\Holidays;
+
+afterEach(function () {
+    CarbonImmutable::setTestNow();
+});
 
 it('can calculate orthodox easter', function (int $year, string $date) {
     $holidays = Holidays::for(country: 'ro', year: $year)->get();
@@ -65,4 +70,15 @@ it('can calculate orthodox easter', function (int $year, string $date) {
     [2399, '2399-05-02'],
     [2400, '2400-04-16'],
     [2401, '2401-05-06'],
+]);
+
+it('calculates easter at midnight whatever the current time', function (string $country, string $name) {
+    CarbonImmutable::setTestNow('2024-01-01 14:30:00');
+
+    $easter = findDate(Holidays::for(country: $country, year: 2024)->get(), $name);
+
+    expect($easter?->format('Y-m-d H:i:s'))->toStartWith('2024-')->toEndWith(' 00:00:00');
+})->with([
+    'orthodox' => ['ro', 'Paștele'],
+    'western' => ['nl', 'Eerste paasdag'],
 ]);
