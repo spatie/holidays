@@ -2,6 +2,30 @@
 
 All notable changes to `holidays` will be documented in this file.
 
+## 2.10.0 - 2026-12-16
+
+### Added
+
+- Add China (`cn`) holidays for 2024–2027 from State Council announcements, including the announced multi-day breaks. Make-up working weekends are not holidays. Thanks to @dbsparkle in #358.
+- Add Thailand (`th`) holidays for 2022–2027 using the Bank of Thailand financial-institution calendar, with Thai names, English translations, special holidays and announced substitution days. This is not the government-office calendar. Thanks to @dbsparkle in #357.
+- Add all 13 Canadian provinces and territories using `CA-*` region codes. Regional queries return their statutory holiday lists; queries without a region keep the existing Canada-wide behavior. Includes Sunday Canada Day and holiday-introduction boundaries. Thanks to @jaspertey in #364.
+- Add Korea's substitute holidays, including the 2014, 2021 and 2023 rule changes, and Labour Day and Constitution Day under the 2026 rules. Thanks to @wonjangcloud9 in #360.
+
+### Fixed
+
+- Calculate Western and Orthodox Easter at midnight instead of inheriting the current time. This fixes Greece's Labour Day adjustment when it falls during Easter week. Thanks to @codemaster844 in #368, with exact-date regression tests in #370.
+- Stop Mexico's date-only holidays from shifting to the previous day through timezone conversion. Use December 1 for presidential transitions through 2018 and October 1 from 2024. Thanks to @codemaster844 in #369.
+
+### Compatibility and release scope
+
+This minor release is built on tag 2.9.6, with the reviewed changes cherry-picked onto `release/2.10.0`. It retains all earlier reviewed changes from #350–#367 that were already present in 2.9.6, and adds the remaining PRs above plus the PHP 8.6 CI matrix from #353. Greece's country-code change in #343 is excluded: `Greece::countryCode()` still returns `el`, and `el` remains its lookup code.
+
+China and Thailand reject years outside their documented ranges. Their tables need new official announcements before those ranges can grow. Regional-only Thai bank holidays are not included. Greek Labour Day adjustments for future years remain subject to ministerial decisions.
+
+Thanks also to @MohannadElemary (#350), @egbavou (#351), @YazidKHALDI (#352), @bardrop (#362, #365), @manch1915 (#366) and @freekmurze (#353, #363, #367, #370), and to @dbsparkle and @wonjangcloud9 for their earlier fixes retained in this release.
+
+**Full changelog:** https://github.com/spatie/holidays/compare/2.9.6...2.10.0
+
 ## 2.9.6 - 2026-12-15
 
 ### Fixes
