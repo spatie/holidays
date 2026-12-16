@@ -25,14 +25,11 @@ class Mexico extends Country
     /** @return array<Holiday> */
     protected function variableHolidays(int $year): array
     {
-        $constitutionDay = new CarbonImmutable("first monday of february {$year}")
-            ->setTimezone('America/Mexico_City');
+        $constitutionDay = new CarbonImmutable("first monday of february {$year}");
 
-        $benitoJuarezBirth = new CarbonImmutable("third monday of March {$year}")
-            ->setTimezone('America/Mexico_City');
+        $benitoJuarezBirth = new CarbonImmutable("third monday of March {$year}");
 
-        $revolutionDay = new CarbonImmutable("third monday of november {$year}")
-            ->setTimezone('America/Mexico_City');
+        $revolutionDay = new CarbonImmutable("third monday of november {$year}");
 
         $holidays = [
             Holiday::national('Día de la Constitución', $constitutionDay),
@@ -53,11 +50,14 @@ class Mexico extends Country
     {
         $baseYear = 1946;
 
-        if (($year - $baseYear) % 6 === 0) {
-            return CarbonImmutable::createFromDate($year, 10, 1)
-                ->setTimezone('America/Mexico_City');
+        if (($year - $baseYear) % 6 !== 0) {
+            return null;
         }
 
-        return null;
+        // Ley Federal del Trabajo, art. 74 VII: 1 December until the reform
+        // published in the DOF on 30 September 2024, 1 October since.
+        return $year < 2024
+            ? CarbonImmutable::create($year, 12, 1)
+            : CarbonImmutable::create($year, 10, 1);
     }
 }
