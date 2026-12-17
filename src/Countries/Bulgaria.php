@@ -14,12 +14,11 @@ class Bulgaria extends Country
     protected function allHolidays(int $year): array
     {
         $fixedHolidays = $this->fixedHolidays($year);
-        $variableHolidays = $this->variableHolidays($year);
 
         return array_merge(
             $fixedHolidays,
-            $this->substituteHolidays($fixedHolidays, $variableHolidays),
-            $variableHolidays,
+            $this->substituteHolidays($fixedHolidays),
+            $this->variableHolidays($year),
         );
     }
 
@@ -61,17 +60,11 @@ class Bulgaria extends Country
      * working days either, so a substitute skips them too (1 May 2021 moved to 4 May).
      *
      * @param  array<Holiday>  $fixedHolidays
-     * @param  array<Holiday>  $variableHolidays
      * @return array<Holiday>
      */
-    protected function substituteHolidays(array $fixedHolidays, array $variableHolidays = []): array
+    protected function substituteHolidays(array $fixedHolidays): array
     {
         usort($fixedHolidays, static fn (Holiday $a, Holiday $b): int => $a->date->timestamp <=> $b->date->timestamp);
-
-        $holidayDates = array_map(
-            static fn (Holiday $holiday): string => $holiday->date->toDateString(),
-            [...$fixedHolidays, ...$variableHolidays],
-        );
 
         $usedDates = [];
         $substitutes = [];
@@ -80,6 +73,11 @@ class Bulgaria extends Country
             if (! $holiday->date->isWeekend()) {
                 continue;
             }
+
+            $holidayDates = array_map(
+                static fn (Holiday $holiday): string => $holiday->date->toDateString(),
+                [...$fixedHolidays, ...$this->variableHolidays($holiday->date->year)],
+            );
 
             $substituteDate = $holiday->date->addDay();
 
