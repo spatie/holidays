@@ -3,6 +3,7 @@
 namespace Spatie\Holidays\Countries;
 
 use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
 use Spatie\Holidays\Concerns\HasObservedHolidays;
 use Spatie\Holidays\Holiday;
 
@@ -92,9 +93,9 @@ class NewZealand extends Country
         $newYearsDay = new CarbonImmutable("{$year}-01-01")->startOfDay();
         $secondOfJanuary = $newYearsDay->addDay();
 
-        return match ($newYearsDay->dayName) {
-            'Friday' => $secondOfJanuary->next('monday')->toImmutable(),
-            'Saturday', 'Sunday' => $secondOfJanuary->next('tuesday')->toImmutable(),
+        return match ($newYearsDay->dayOfWeek) {
+            CarbonInterface::FRIDAY => $secondOfJanuary->next('monday')->toImmutable(),
+            CarbonInterface::SATURDAY, CarbonInterface::SUNDAY => $secondOfJanuary->next('tuesday')->toImmutable(),
             default => null,
         };
     }
