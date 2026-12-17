@@ -87,6 +87,17 @@ it('can see if a name is a holiday', function () {
     expect($result)->toBeFalse();
 });
 
+it('calculates substitute days with a non-English Carbon locale', function (string $country, string $date, string $name) {
+    $holiday = CarbonImmutable::executeWithLocale('fr', fn () => Holidays::for($country)->getName($date));
+
+    expect($holiday)->toBe($name);
+})->with([
+    ['gb-sct', '2021-01-04', '2nd January (substitute day)'],
+    ['nz', '2023-01-03', "Day after New Year's Day (Mondayisation)"],
+    ['nz', '2027-12-27', 'Christmas Day (Mondayisation)'],
+    ['nz', '2027-12-28', 'Boxing Day (Mondayisation)'],
+]);
+
 it('can get the holiday name of a date', function () {
     $result = Holidays::for('be')->getName(CarbonImmutable::parse('2024-01-01'));
     expect($result)->toBe('Nieuwjaar');
