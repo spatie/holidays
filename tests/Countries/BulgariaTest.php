@@ -94,6 +94,23 @@ it('adds substitute days for isolated fixed holidays falling on a sunday', funct
     expect($byDate['2024-09-23'])->toContain('неприсъствен ден');
 });
 
+it('moves a substitute day past the easter holidays', function (int $year, string $easterMonday, string $substitute) {
+    // 1 May 2021 is a Saturday and 2 May is Easter Sunday. Easter Monday (3 May) is not a
+    // working day, so the first working day after Labour Day, its substitute, is 4 May.
+    CarbonImmutable::setTestNow("{$year}-01-01");
+
+    $substitutes = array_column(array_filter(
+        formatDates(Holidays::for(country: 'bg')->get()),
+        fn (array $holiday): bool => str_contains($holiday['name'], 'неприсъствен ден'),
+    ), 'date');
+
+    expect($substitutes)->toContain($substitute)->not()->toContain($easterMonday);
+})->with([
+    'Labour Day 2021' => [2021, '2021-05-03', '2021-05-04'],
+    'Labour Day 2027' => [2027, '2027-05-03', '2027-05-04'],
+    "St George's Day 2051" => [2051, '2051-05-08', '2051-05-09'],
+]);
+
 it('does not add substitute days for the easter cluster', function () {
     CarbonImmutable::setTestNow('2024-01-01');
 
