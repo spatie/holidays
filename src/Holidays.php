@@ -165,27 +165,27 @@ class Holidays
      */
     private function normalizeRange(CarbonInterface|string $from, CarbonInterface|string $to): array
     {
-        if (! $from instanceof CarbonImmutable) {
-            $from = match (strlen($from)) {
-                4 => CarbonImmutable::parse("{$from}-01-01"),
-                7 => CarbonImmutable::parse("{$from}-01"),
-                default => CarbonImmutable::parse($from),
-            };
+        $start = $this->rangeBoundary($from, end: false);
+        $end = $this->rangeBoundary($to, end: true);
+
+        if ($start->gt($end)) {
+            return [$this->rangeBoundary($to, end: false), $this->rangeBoundary($from, end: true)];
         }
 
-        if (! $to instanceof CarbonImmutable) {
-            $to = match (strlen($to)) {
-                4 => CarbonImmutable::parse("{$to}-12-31"),
-                7 => CarbonImmutable::parse($to)->endOfMonth(),
-                default => CarbonImmutable::parse($to),
-            };
+        return [$start, $end];
+    }
+
+    private function rangeBoundary(CarbonInterface|string $date, bool $end): CarbonImmutable
+    {
+        if ($date instanceof CarbonInterface) {
+            return $this->normalizeDate($date);
         }
 
-        if ($from->gt($to)) {
-            [$from, $to] = [$to, $from];
-        }
-
-        return [$from, $to];
+        return match (strlen($date)) {
+            4 => CarbonImmutable::parse($date.($end ? '-12-31' : '-01-01')),
+            7 => $end ? CarbonImmutable::parse($date)->endOfMonth() : CarbonImmutable::parse("{$date}-01"),
+            default => CarbonImmutable::parse($date),
+        };
     }
 
     /** @return array<Holiday> */
