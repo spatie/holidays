@@ -105,6 +105,10 @@ it('can get all holidays between two dates', function (string|CarbonImmutable $f
     expect(end($holidays)->name)->toBe($lastName);
 })->with([
     ['2020', '2024', 50, 'Nieuwjaar', 'Kerstmis'],
+    ['2024', '2020', 50, 'Nieuwjaar', 'Kerstmis'],
+    ['2024-12', '2024-01', 10, 'Nieuwjaar', 'Kerstmis'],
+    ['2024-12-01', '2024-01', 9, 'Nieuwjaar', 'Wapenstilstand'],
+    ['2024-12-01', '2024', 1, 'Kerstmis', 'Kerstmis'],
     ['2024-06', '2025-05', 9, 'Nationale Feestdag', 'OLH Hemelvaart'],
     ['2023-06-01', '2024-05-30', 10, 'Nationale Feestdag', 'Pinkstermaandag'],
     ['2024-05-30', '2023-06-01', 10, 'Nationale Feestdag', 'Pinkstermaandag'],
