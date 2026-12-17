@@ -2,6 +2,200 @@
 
 All notable changes to `holidays` will be documented in this file.
 
+## 2.10.1 - 2026-12-17
+
+### Fixed
+
+- Include complete months and years when shorthand date ranges are reversed. Exact-date and Carbon inputs remain supported. Thanks to @manch1915 in #373.
+- Find holidays observed in a neighbouring year through `isHoliday()`, `getName()` and `getInRange()`, including US New Year's Day observed on December 31 and a second Islamic holiday occurrence in one Gregorian year. Keep current-year name precedence and skip unsupported neighbouring years without accepting unsupported requested years. Thanks to @codemaster844 in #372.
+- Skip the Easter holidays when moving Bulgarian weekend holidays to substitute weekdays. Preserve the existing protected method signature for country subclasses. Thanks to @codemaster844 in #371.
+
+This patch is built on tag 2.10.0 and contains only these three fixes, their regression tests, and changelog updates. Unrelated runtime changes on main, including Greece's country-code change, are excluded.
+
+**Full changelog:** https://github.com/spatie/holidays/compare/2.10.0...2.10.1
+
+## 2.10.0 - 2026-12-16
+
+### Added
+
+- Add China (`cn`) holidays for 2024–2027 from State Council announcements, including the announced multi-day breaks. Make-up working weekends are not holidays. Thanks to @dbsparkle in #358.
+- Add Thailand (`th`) holidays for 2022–2027 using the Bank of Thailand financial-institution calendar, with Thai names, English translations, special holidays and announced substitution days. This is not the government-office calendar. Thanks to @dbsparkle in #357.
+- Add all 13 Canadian provinces and territories using `CA-*` region codes. Regional queries return their statutory holiday lists; queries without a region keep the existing Canada-wide behavior. Includes Sunday Canada Day and holiday-introduction boundaries. Thanks to @jaspertey in #364.
+- Add Korea's substitute holidays, including the 2014, 2021 and 2023 rule changes, and Labour Day and Constitution Day under the 2026 rules. Thanks to @wonjangcloud9 in #360.
+
+### Fixed
+
+- Calculate Western and Orthodox Easter at midnight instead of inheriting the current time. This fixes Greece's Labour Day adjustment when it falls during Easter week. Thanks to @codemaster844 in #368, with exact-date regression tests in #370.
+- Stop Mexico's date-only holidays from shifting to the previous day through timezone conversion. Use December 1 for presidential transitions through 2018 and October 1 from 2024. Thanks to @codemaster844 in #369.
+
+### Compatibility and release scope
+
+This minor release is built on tag 2.9.6, with the reviewed changes cherry-picked onto `release/2.10.0`. It retains all earlier reviewed changes from #350–#367 that were already present in 2.9.6, and adds the remaining PRs above plus the PHP 8.6 CI matrix from #353. Greece's country-code change in #343 is excluded: `Greece::countryCode()` still returns `el`, and `el` remains its lookup code.
+
+China and Thailand reject years outside their documented ranges. Their tables need new official announcements before those ranges can grow. Regional-only Thai bank holidays are not included. Greek Labour Day adjustments for future years remain subject to ministerial decisions.
+
+Thanks also to @MohannadElemary (#350), @egbavou (#351), @YazidKHALDI (#352), @bardrop (#362, #365), @manch1915 (#366) and @freekmurze (#353, #363, #367, #370), and to @dbsparkle and @wonjangcloud9 for their earlier fixes retained in this release.
+
+**Full changelog:** https://github.com/spatie/holidays/compare/2.9.6...2.10.0
+
+## 2.9.6 - 2026-12-15
+
+### Fixes
+
+- Correct Finland's All Saints' Day when October 31 falls on a Saturday, including 2026. The holiday is the Saturday between October 31 and November 6, as specified by the [University of Helsinki Almanac Office](https://almanakka.helsinki.fi/en/flag-days-and-holidays). Regression tests cover October 31, November 1 and November 6 through the holiday list, name lookup and holiday lookup, and reject an adjacent Saturday. (#366)
+
+This patch is based on 2.9.5 and contains only the Finland fix and its tests. Other unreleased changes on main, including Greece's country-code change from `el` to `gr`, are not included.
+
+**Full diff:** https://github.com/spatie/holidays/compare/2.9.5...2.9.6
+
+## 2.9.5 - 2026-12-15
+
+### Fixes
+
+- Correct Andorra's Immaculate Conception holiday from November 8 to December 8, matching the [Andorran government's official calendar](https://www.govern.ad/ca/w/s-aprova-el-calendari-laboral-per-al-2026). Includes regression coverage for 2024, 2025 and 2026 through the holiday list, name lookup and holiday lookup. (#365, #367)
+
+This patch is based on 2.9.4 and contains only the Andorra fix and its tests. Other unreleased changes on main, including Greece's country-code change from `el` to `gr`, are not included.
+
+**Full diff:** https://github.com/spatie/holidays/compare/2.9.4...2.9.5
+
+## 2.9.4 - 2026-11-30
+
+### Fixes
+
+- Use ICU's Korean lunar calendar for Korean holidays, correcting Seollal, Buddha's Birthday and Chuseok when their dates differ from the Chinese calendar. Includes regression tests and a README note that Korean holidays require ICU 53 or newer. (#361)
+- Correct Orthodox Easter dates before 1900 and after 2099 by accounting for the changing Julian-to-Gregorian calendar offset. Includes century-boundary regression tests. (#362, #363)
+
+This patch is based on 2.9.3 and contains only these fixes and their tests and documentation. Other unreleased changes on main, including the Greece country-code change from `el` to `gr`, are not included.
+
+**Full diff:** https://github.com/spatie/holidays/compare/2.9.3...2.9.4
+
+## 2.9.3 - 2026-11-18
+
+### Fixed
+
+- Correct Korea Christmas (크리스마스) from December 15 to December 25, as specified in Article 2(10) of the [official Korean holiday regulations](https://www.law.go.kr/LSW//lsLinkCommonInfo.do?lsJoLnkSeq=1033028575).
+- Add public-API regression coverage for 2023, 2024 and 2026, including rejection of the incorrect December 15 date.
+
+Thanks to @wonjangcloud9 in https://github.com/spatie/holidays/pull/359.
+
+This non-breaking patch builds on 2.9.2 and includes only the Korea Christmas correction and its tests. Unrelated unreleased changes on main are excluded. Release-tree validation: 807 tests / 3,507 assertions, strict Composer validation, PHPStan, Pint, and all tag CI checks passed.
+
+**Full changelog:** https://github.com/spatie/holidays/compare/2.9.2...2.9.3
+
+## 2.9.2 - 2026-11-13
+
+### Taiwan holiday corrections
+
+- Use the official DGPA government-office calendar for 2020–2027, including compensatory and adjusted days off. Make-up working Saturdays and ordinary weekends are not holidays.
+- Correct Lunar New Year 2027, add missing festival days and the 2025–2026 holiday changes, and retain separate holidays when dates overlap.
+- Classify the day before Lunar New Year’s Eve as an adjusted day off in 2023–2025 and a national holiday from 2026. Add English translations.
+- Document that years outside 2020–2027 retain the incomplete legacy calculation for compatibility. This is a government-office calendar, not a private-sector employment calendar.
+
+Thanks to @dbsparkle for #355.
+
+This patch builds on 2.9.1 and retains its Japan corrections. Unrelated unreleased changes on main are not included.
+
+**Full changelog:** https://github.com/spatie/holidays/compare/2.9.1...2.9.2
+
+## 2.9.1 - 2026-11-13
+
+### Fixed
+
+- Correct Japan's equinoxes, the Emperor's Birthday transition, Mountain Day's introduction, the 2019 accession holidays, and the Olympic-year dates in 2020 and 2021.
+- Include substitute holidays and days between national holidays as observed holidays.
+- Preserve Japan's existing `variableHolidays()` extension hook for subclasses.
+
+The calendar matches all 372 holiday dates published by the Cabinet Office for 2007–2027. Earlier years are not reproduced exactly. Future equinox dates are estimates until officially announced.
+
+Thanks to @dbsparkle in https://github.com/spatie/holidays/pull/356.
+
+This patch release is based on 2.9.0 and includes only the Japan corrections. Unrelated unreleased changes on main are excluded. Release-tree validation: 778 tests / 3,190 assertions, Composer validation, PHPStan, Pint, and tag CI.
+
+**Full Changelog**: https://github.com/spatie/holidays/compare/2.9.0...2.9.1
+
+## 2.9.0 - 2026-11-13
+
+### Added
+
+- Add Singapore (`sg`) public holidays for 2020 through 2027 using dates published by the Ministry of Manpower.
+- Include observed holidays following Sunday public holidays, retaining the original dates and skipping dates that are already public holidays.
+- Cover all supported years, Sunday collisions, Saturday holidays and unsupported-year boundaries.
+
+Polling Day and one-off declarations are not included. Years outside 2020–2027 throw `InvalidYear`; future years require updated published dates.
+
+Thanks to @dbsparkle in https://github.com/spatie/holidays/pull/354.
+
+This backward-compatible minor release is based on 2.8.2 and includes only the Singapore addition. It excludes the unrelated, unreleased Greece country-code changes on main. Release-tree validation: 744 tests / 3,133 assertions, strict Composer validation, PHPStan and Pint. Tag CI passed before publication.
+
+**Full Changelog**: https://github.com/spatie/holidays/compare/2.8.2...2.9.0
+
+## 2.8.2 - 2026-11-04
+
+### Fixed
+
+- Correct Moroccan Mawlid dates to September 28–29 in 2023 and August 25–26 in 2026, following Ministry of Habous moon-sighting announcements.
+- Correct Moroccan Islamic New Year 2024 to July 7.
+- Keep Eid al-Fitr 2023 on April 22–23; April 21 was not the announced Moroccan date.
+
+### Added
+
+- Add Moroccan Unity Day (Aid Al Wahda) on October 31 from 2026, with Arabic and French translations. The Royal Office announced it on November 4, 2025, and the implementing holiday decrees followed in 2026; it is not backdated to October 2025.
+- Add source-derived date, second-day name, type-filter, translation and year-boundary regression coverage.
+
+Existing public holiday names, National classification/filtering, translation values, protected variableHolidays() hook and year/calculation behavior are preserved. No breaking API changes. Dates outside the verified corrections retain the existing calculation and should not be treated as newly verified official Moroccan announcements.
+
+Sources: [Royal Office](https://maroc.ma/en/news/his-majesty-king-proclaims-october-31-unity-day-statement-royal-office), [implementing decrees](https://www.cg.gov.ma/fr/node/12714), [Mawlid 2023 primary announcement](https://www.habous.gov.ma/%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D8%A9-4/18850-%D9%81%D8%A7%D8%AA%D8%AD-%D8%B1%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D8%A3%D9%88%D9%84-1445%D9%87%D9%80-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-17-%D8%B3%D8%A8%D8%AA%D9%85%D8%A8%D8%B1-2023-%D9%88%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D9%88%D9%84%D8%AF-%D8%A7%D9%84%D9%86%D8%A8%D9%88%D9%8A-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-28-%D8%B3%D8%A8%D8%AA%D9%85%D8%A8%D8%B1.html), [New Year 2024 ministry announcement via MAP](https://fr.le360.ma/societe/le-1er-moharram-1446-correspondra-au-dimanche-7-juillet-2024_EISFYPSRSVHEXPTDUM5NJWICF4/), [Mawlid 2026 ministry announcement via Le Matin](https://lematin.ma/nation/aid-al-mawlid-annabaoui-celebre-au-maroc-le-mardi-25-aout/360884), [Fitr 2023 ministry announcement via Le Matin](https://lematin.ma/express/2023/id-al-fitr-celebre-samedi-22-avril-maroc/389065.html).
+
+Thanks to @YazidKHALDI in https://github.com/spatie/holidays/pull/352.
+
+This isolated patch release is based on 2.8.1 and excludes the unrelated unreleased Greece country-code changes on main. It preserves the existing Spatie-hosted README image. Local release-tree validation: 730 tests / 3,112 assertions, PHPStan, Pint, strict Composer validation, platform checks and security audit. All tag CI checks passed before publication.
+
+**Full Changelog**: https://github.com/spatie/holidays/compare/2.8.1...2.8.2
+
+## 2.8.1 - 2026-10-26
+
+### Fixed
+
+- Correct Benin traditional-religions festival dates: 10 January from 1998 through 2024, then the second Friday of January and the preceding Thursday from 2025.
+- Correct Ascension to Easter plus 39 days and keep Easter-based dates independent of the current time and timezone.
+- Remove the duplicated festival entry and incorrectly added extra Ramadan and Tabaski days.
+- Preserve existing holiday names, including their historical spelling and day labels, and retain the protected getIslamicHolidays() signature and prepareHolidays() extension hook for subclasses.
+- Add public name-compatibility and custom multi-day/year-boundary regression coverage.
+
+Thanks to @egbavou in https://github.com/spatie/holidays/pull/351.
+
+No breaking API changes. Holiday-date corrections intentionally change previously incorrect calendar results. Existing Islamic date tables are unchanged; discrepancies with local announcements remain outside this fix.
+
+This release is based on 2.8.0 and excludes the unrelated, unreleased Greece country-code change on main.
+
+**Full Changelog**: https://github.com/spatie/holidays/compare/2.8.0...2.8.1
+
+## 2.8.0 - 2026-10-26
+
+### Added
+
+- Support Spain regional holidays for 2027 across all 19 supported regions, following the official BOE calendar. Thanks to @MohannadElemary in https://github.com/spatie/holidays/pull/350.
+- Cover substitute holidays and Sunday exclusions with regression tests.
+
+No breaking changes. This release is based on 2.7.2 and intentionally excludes the unrelated, unreleased Greece country-code change on main. Island-specific and municipal holidays remain outside the regional API scope.
+
+**Full Changelog**: https://github.com/spatie/holidays/compare/2.7.2...2.8.0
+
+## 2.7.2 - 2026-10-19
+
+### Fixed
+
+- Fix Matariki dates shifting with the current time of day, and ensure the holiday is included in single-day date ranges. Thanks to @FoxbyteMB for #345.
+- Add regression coverage across morning/evening times and UTC, Auckland, and Los Angeles timezones, with isolated test state.
+
+### Development
+
+- Require Pest 5.3.3 while retaining PHP 8.4 and 8.5 test coverage.
+
+No breaking changes. This bugfix release intentionally excludes the unrelated Greece country-code change currently on main.
+
+**Full Changelog**: https://github.com/spatie/holidays/compare/2.7.1...2.7.2
+
 ## 2.7.1 - 2026-10-19
 
 ### Fixed
@@ -68,7 +262,7 @@ All notable changes to `holidays` will be documented in this file.
 
 ### What's Changed
 
-* Update pestphp/pest requirement from ^4.0 to ^5.0 by @dependabot[bot] in https://github.com/spatie/holidays/pull/338
+* Update pestphp/pest requirement from ^4.0 to ^5.0 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/338
 * Add Hong Kong Public Holidays by @littpi in https://github.com/spatie/holidays/pull/339
 
 ### New Contributors
@@ -81,7 +275,7 @@ All notable changes to `holidays` will be documented in this file.
 
 ### What's Changed
 
-* Bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/spatie/holidays/pull/333
+* Bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/333
 * Add Bulgarian public holidays by @piruzmand in https://github.com/spatie/holidays/pull/336
 * update new holidays in Nicaragua by @calonzolg in https://github.com/spatie/holidays/pull/337
 
@@ -119,7 +313,7 @@ All notable changes to `holidays` will be documented in this file.
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/spatie/holidays/pull/329
+* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/329
 * Ethiopian holidays with locale. by @alazark94 in https://github.com/spatie/holidays/pull/330
 
 ### New Contributors
@@ -186,7 +380,7 @@ Upgrade guide: https://github.com/spatie/holidays/blob/main/UPGRADING.md#from-v1
 * V2: Improve Islamic calendar contracts by @Nielsvanpach in https://github.com/spatie/holidays/pull/322
 * V2: Extend API functionalities by @Nielsvanpach in https://github.com/spatie/holidays/pull/323
 * Fix: remove 'Deň boja za slobodu a demokraciu' Slovakia holiday for 2025+ and add test case by @damianchojnacki in https://github.com/spatie/holidays/pull/324
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/spatie/holidays/pull/326
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/326
 * V2: Architectural rewrite by @Nielsvanpach in https://github.com/spatie/holidays/pull/309
 
 ### New Contributors
@@ -199,8 +393,8 @@ Upgrade guide: https://github.com/spatie/holidays/blob/main/UPGRADING.md#from-v1
 
 ### What's Changed
 
-* Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/spatie/holidays/pull/299
-* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/spatie/holidays/pull/304
+* Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/299
+* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/304
 * Add Iceland holidays by @mikktol in https://github.com/spatie/holidays/pull/306
 * add 75th anniversary of the uprising in the GDR in 2028 for Berlin by @arnebr in https://github.com/spatie/holidays/pull/302
 * Remove duplicate snapshot by @xHeaven in https://github.com/spatie/holidays/pull/301
@@ -274,7 +468,7 @@ Upgrade guide: https://github.com/spatie/holidays/blob/main/UPGRADING.md#from-v1
 
 ### What's Changed
 
-* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/spatie/holidays/pull/290
+* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/290
 * fix: updated InvalidYear exception by @fabkho in https://github.com/spatie/holidays/pull/280
 
 ### New Contributors
@@ -287,11 +481,11 @@ Upgrade guide: https://github.com/spatie/holidays/blob/main/UPGRADING.md#from-v1
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot[bot] in https://github.com/spatie/holidays/pull/274
-* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot[bot] in https://github.com/spatie/holidays/pull/281
-* Bump actions/checkout from 4 to 5 by @dependabot[bot] in https://github.com/spatie/holidays/pull/283
+* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/274
+* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/281
+* Bump actions/checkout from 4 to 5 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/283
 * ci: add tests for PHP 8.4 by @Chris53897 in https://github.com/spatie/holidays/pull/287
-* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot[bot] in https://github.com/spatie/holidays/pull/278
+* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/holidays/pull/278
 * Add 2 missing Slovenian holidays by @aljazromih in https://github.com/spatie/holidays/pull/276
 * Add English translation for Dutch holidays by @ericwoude in https://github.com/spatie/holidays/pull/277
 * fix: invalid historical date for `Slovakia` country by @patressz in https://github.com/spatie/holidays/pull/284
