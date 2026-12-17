@@ -95,6 +95,25 @@ it('can get the holiday name of a date', function () {
     expect($result)->toBeNull();
 });
 
+it('finds a holiday observed in the year before', function () {
+    // 1 January 2022 is a Saturday, so the United States observe New Year's Day on Friday 31 December 2021.
+    $holidays = Holidays::for('us');
+
+    expect($holidays->isHoliday('2021-12-31'))->toBeTrue()
+        ->and($holidays->getName('2021-12-31'))->toBe("New Year's Day")
+        ->and(array_map(
+            fn (Holiday $holiday): string => $holiday->date->format('Y-m-d'),
+            $holidays->getInRange('2021-12-01', '2021-12-31'),
+        ))->toBe(['2021-12-24', '2021-12-31']);
+});
+
+it('looks up the last date of a country with a year limit', function () {
+    // Singapore's holidays are known up to 2027, so 2028 can't be calculated.
+    expect(Holidays::for('sg')->isHoliday('2027-12-25'))->toBeTrue()
+        ->and(Holidays::for('sg')->getName('2027-12-31'))->toBeNull()
+        ->and(Holidays::for('sg')->getInRange('2027-12-01', '2027-12-31'))->toHaveCount(1);
+});
+
 it('can get all holidays between two dates', function (string|CarbonImmutable $from, string|CarbonImmutable $to, int $expectedCount, string $firstName, string $lastName) {
     $holidays = Holidays::for('be')->getInRange($from, $to);
 

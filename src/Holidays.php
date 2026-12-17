@@ -5,6 +5,7 @@ namespace Spatie\Holidays;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Spatie\Holidays\Countries\Country;
+use Spatie\Holidays\Exceptions\InvalidYear;
 
 class Holidays
 {
@@ -189,9 +190,17 @@ class Holidays
     }
 
     /** @return array<Holiday> */
-    private function holidaysForYear(int $year): array
+    private function holidaysForYear(int $year, bool $skipUnsupportedYear = false): array
     {
-        return $this->country->get($year, $this->locale);
+        try {
+            return $this->country->get($year, $this->locale);
+        } catch (InvalidYear $exception) {
+            if ($skipUnsupportedYear) {
+                return [];
+            }
+
+            throw $exception;
+        }
     }
 
     /** @return array<Holiday> */
@@ -199,8 +208,11 @@ class Holidays
     {
         $holidays = [];
 
-        for ($year = $from->year; $year <= $to->year; $year++) {
-            foreach ($this->holidaysForYear($year) as $holiday) {
+        // The years either side count too: a holiday can be observed in a neighbouring year.
+        for ($year = $from->year - 1; $year <= $to->year + 1; $year++) {
+            $outerYear = $year < $from->year || $year > $to->year;
+
+            foreach ($this->holidaysForYear($year, $outerYear) as $holiday) {
                 if ($holiday->date->between($from, $to)) {
                     $holidays[] = $holiday;
                 }
@@ -208,6 +220,21 @@ class Holidays
         }
 
         return $holidays;
+    }
+
+    private function holidayOn(CarbonImmutable $date): ?Holiday
+    {
+        // A holiday can be observed in a neighbouring year: when 1 January is a Saturday, the
+        // United States observe New Year's Day on 31 December, and it is in next year's list.
+        foreach ([$date->year, $date->year + 1, $date->year - 1] as $year) {
+            foreach ($this->holidaysForYear($year, $year !== $date->year) as $holiday) {
+                if ($holiday->date->isSameDay($date)) {
+                    return $holiday;
+                }
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -223,19 +250,7 @@ class Holidays
 
     public function isHoliday(CarbonInterface|string $date): bool
     {
-        $date = $this->normalizeDate($date);
-
-        $holidays = static::for($this->country, $date->year, $this->locale)
-            ->calculate()
-            ->holidays;
-
-        foreach ($holidays as $holiday) {
-            if ($holiday->date->isSameDay($date)) {
-                return true;
-            }
-        }
-
-        return false;
+        return $this->holidayOn($this->normalizeDate($date)) !== null;
     }
 
     public function isTodayHoliday(): bool
@@ -245,19 +260,7 @@ class Holidays
 
     public function getName(CarbonInterface|string $date): ?string
     {
-        $date = $this->normalizeDate($date);
-
-        $holidays = static::for($this->country, $date->year, $this->locale)
-            ->calculate()
-            ->holidays;
-
-        foreach ($holidays as $holiday) {
-            if ($holiday->date->isSameDay($date)) {
-                return $holiday->name;
-            }
-        }
-
-        return null;
+        return $this->holidayOn($this->normalizeDate($date))?->name;
     }
 
     protected function calculate(): self
