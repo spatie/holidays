@@ -96,7 +96,6 @@ it('can get the holiday name of a date', function () {
 });
 
 it('finds a holiday observed in the year before', function () {
-    // 1 January 2022 is a Saturday, so the United States observe New Year's Day on Friday 31 December 2021.
     $holidays = Holidays::for('us');
 
     expect($holidays->isHoliday('2021-12-31'))->toBeTrue()
@@ -107,12 +106,60 @@ it('finds a holiday observed in the year before', function () {
         ))->toBe(['2021-12-24', '2021-12-31']);
 });
 
-it('looks up the last date of a country with a year limit', function () {
-    // Singapore's holidays are known up to 2027, so 2028 can't be calculated.
+it('finds holidays from the previous year without replacing the current year name', function () {
+    $country = new class extends Belgium
+    {
+        protected function allHolidays(int $year): array
+        {
+            $nextYear = $year + 1;
+
+            return [
+                ...parent::allHolidays($year),
+                Holiday::national('Year-end holiday', "{$nextYear}-01-01"),
+                Holiday::national('Year-end substitute', "{$nextYear}-01-02"),
+            ];
+        }
+    };
+
+    $holidays = Holidays::for($country);
+
+    expect($holidays->isHoliday('2022-01-02'))->toBeTrue()
+        ->and($holidays->getName('2022-01-02'))->toBe('Year-end substitute')
+        ->and($holidays->getName('2022-01-01'))->toBe('Nieuwjaar')
+        ->and(array_column($holidays->getInRange('2022-01-02', '2022-01-02'), 'name'))
+        ->toBe(['Year-end substitute']);
+});
+
+it('finds both occurrences of an islamic holiday in one gregorian year', function (string $country, string $name) {
+    $holidays = Holidays::for($country);
+
+    expect($holidays->getName('2000-01-08'))->toBe($name)
+        ->and($holidays->getName('2000-12-28'))->toBe($name)
+        ->and($holidays->isHoliday('2000-12-28'))->toBeTrue()
+        ->and(array_column($holidays->getInRange('2000-12-28', '2000-12-28'), 'name'))
+        ->toBe([$name]);
+})->with([
+    ['my', 'Hari Raya Aidilfitri'],
+    ['tm', 'Oraza baýramy'],
+]);
+
+it('looks up dates at both ends of a country year limit', function () {
     expect(Holidays::for('sg')->isHoliday('2027-12-25'))->toBeTrue()
         ->and(Holidays::for('sg')->getName('2027-12-31'))->toBeNull()
-        ->and(Holidays::for('sg')->getInRange('2027-12-01', '2027-12-31'))->toHaveCount(1);
+        ->and(Holidays::for('sg')->getInRange('2027-12-01', '2027-12-31'))->toHaveCount(1)
+        ->and(Holidays::for('sg')->isHoliday('2020-01-01'))->toBeTrue()
+        ->and(Holidays::for('sg')->getName('2020-01-02'))->toBeNull()
+        ->and(Holidays::for('sg')->getInRange('2020-01-01', '2020-01-02'))->toHaveCount(1);
 });
+
+it('still rejects unsupported years in the requested dates', function (string $method, array $dates) {
+    Holidays::for('sg')->{$method}(...$dates);
+})->with([
+    ['isHoliday', ['2019-12-31']],
+    ['getName', ['2028-01-01']],
+    ['getInRange', ['2019-12-31', '2020-01-01']],
+    ['getInRange', ['2027-12-31', '2028-01-01']],
+])->throws(InvalidYear::class);
 
 it('can get all holidays between two dates', function (string|CarbonImmutable $from, string|CarbonImmutable $to, int $expectedCount, string $firstName, string $lastName) {
     $holidays = Holidays::for('be')->getInRange($from, $to);
