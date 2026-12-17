@@ -56,7 +56,8 @@ class Bulgaria extends Country
      * Since 2017 (Labour Code Art. 154(2)), a fixed holiday (Easter excluded) that
      * falls on a Saturday or Sunday gets a substitute working day off. Holidays that
      * fall on the same weekend cascade onto the working days that follow, rather
-     * than each independently shifting to "the next Monday".
+     * than each independently shifting to "the next Monday". The Easter days are not
+     * working days either, so a substitute skips them too (1 May 2021 moved to 4 May).
      *
      * @param  array<Holiday>  $fixedHolidays
      * @return array<Holiday>
@@ -65,11 +66,6 @@ class Bulgaria extends Country
     {
         usort($fixedHolidays, static fn (Holiday $a, Holiday $b): int => $a->date->timestamp <=> $b->date->timestamp);
 
-        $holidayDates = array_map(
-            static fn (Holiday $holiday): string => $holiday->date->toDateString(),
-            $fixedHolidays,
-        );
-
         $usedDates = [];
         $substitutes = [];
 
@@ -77,6 +73,11 @@ class Bulgaria extends Country
             if (! $holiday->date->isWeekend()) {
                 continue;
             }
+
+            $holidayDates = array_map(
+                static fn (Holiday $holiday): string => $holiday->date->toDateString(),
+                [...$fixedHolidays, ...$this->variableHolidays($holiday->date->year)],
+            );
 
             $substituteDate = $holiday->date->addDay();
 
