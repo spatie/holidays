@@ -2,6 +2,18 @@
 
 All notable changes to `holidays` will be documented in this file.
 
+## 2.10.1 - 2026-12-17
+
+### Fixed
+
+- Include complete months and years when shorthand date ranges are reversed. Exact-date and Carbon inputs remain supported. Thanks to @manch1915 in #373.
+- Find holidays observed in a neighbouring year through `isHoliday()`, `getName()` and `getInRange()`, including US New Year's Day observed on December 31 and a second Islamic holiday occurrence in one Gregorian year. Keep current-year name precedence and skip unsupported neighbouring years without accepting unsupported requested years. Thanks to @codemaster844 in #372.
+- Skip the Easter holidays when moving Bulgarian weekend holidays to substitute weekdays. Preserve the existing protected method signature for country subclasses. Thanks to @codemaster844 in #371.
+
+This patch is built on tag 2.10.0 and contains only these three fixes, their regression tests, and changelog updates. Unrelated runtime changes on main, including Greece's country-code change, are excluded.
+
+**Full changelog:** https://github.com/spatie/holidays/compare/2.10.0...2.10.1
+
 ## 2.10.0 - 2026-12-16
 
 ### Added
