@@ -2,6 +2,16 @@
 
 All notable changes to `holidays` will be documented in this file.
 
+## 2.10.2 - 2026-12-18
+
+### Fixed
+
+- Calculate Christmas and Boxing Day substitute holidays, and January 2 substitute holidays in Scotland and New Zealand, independently of Carbon's locale. English results and existing holiday rules remain unchanged. Thanks to @manch1915 in #374.
+
+This patch is built on tag 2.10.1 and contains only #374 and its regression tests. Unrelated changes on main, including Greece's country-code change, are excluded.
+
+**Full changelog:** https://github.com/spatie/holidays/compare/2.10.1...2.10.2
+
 ## 2.10.1 - 2026-12-17
 
 ### Fixed
