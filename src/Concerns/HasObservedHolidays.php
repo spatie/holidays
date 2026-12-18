@@ -27,18 +27,18 @@ trait HasObservedHolidays
 
     protected function observedChristmasDay(CarbonInterface $christmasDay): ?CarbonImmutable
     {
-        return match ($christmasDay->dayName) {
-            'Saturday' => $christmasDay->next('monday')->toImmutable(),
-            'Sunday' => $christmasDay->next('tuesday')->toImmutable(),
+        return match ($christmasDay->dayOfWeek) {
+            CarbonInterface::SATURDAY => $christmasDay->next('monday')->toImmutable(),
+            CarbonInterface::SUNDAY => $christmasDay->next('tuesday')->toImmutable(),
             default => null,
         };
     }
 
     protected function observedBoxingDay(CarbonInterface $boxingDay): ?CarbonImmutable
     {
-        return match ($boxingDay->dayName) {
-            'Saturday' => $boxingDay->next('monday')->toImmutable(),
-            'Sunday' => $boxingDay->next('tuesday')->toImmutable(),
+        return match ($boxingDay->dayOfWeek) {
+            CarbonInterface::SATURDAY => $boxingDay->next('monday')->toImmutable(),
+            CarbonInterface::SUNDAY => $boxingDay->next('tuesday')->toImmutable(),
             default => null,
         };
     }

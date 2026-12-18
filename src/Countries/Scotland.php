@@ -74,9 +74,9 @@ class Scotland extends Wales
         $newYearsDay = new CarbonImmutable("{$year}-01-01")->startOfDay();
         $secondOfJanuary = $newYearsDay->addDay();
 
-        return match ($newYearsDay->dayName) {
-            'Friday' => $secondOfJanuary->next('monday'),
-            'Saturday', 'Sunday' => $secondOfJanuary->next('tuesday'),
+        return match ($newYearsDay->dayOfWeek) {
+            CarbonInterface::FRIDAY => $secondOfJanuary->next('monday'),
+            CarbonInterface::SATURDAY, CarbonInterface::SUNDAY => $secondOfJanuary->next('tuesday'),
             default => null,
         };
     }
