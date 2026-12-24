@@ -2,6 +2,19 @@
 
 All notable changes to `holidays` will be documented in this file.
 
+## 2.10.3 - 2026-12-24
+
+### Fixed
+
+- Move the UK spring bank holiday from 30 May to 2 June in 2022 for England, Wales, Scotland and Northern Ireland. Keep the Platinum Jubilee holiday on 3 June. Thanks to @tathankochi in #375.
+- Correct Bonifacio Day in the Philippines to 30 November, preserving the move to 27 November in 2023. Thanks to @princewagan in #376.
+
+Verified against [GOV.UK's bank holiday calendar](https://www.gov.uk/bank-holidays.json), [Proclamation 90](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96092), and the official Philippine calendars for [2024](https://pco.gov.ph/news_releases/regular-holidays-special-non-working-days-for-2024-bared), [2025](https://www.officialgazette.gov.ph/nationwide-holidays/2025), [2026](https://www.officialgazette.gov.ph/nationwide-holidays/2026) and [2027](https://pco.gov.ph/news_releases/pbbm-declares-2027-regular-and-special-holidays).
+
+This patch is built on tag 2.10.2 and contains only #375, #376, their regression tests, and changelog updates. Unrelated runtime changes on main, including Greece's country-code change, are excluded. Other historical Philippine holiday moves remain outside this fix.
+
+**Full changelog:** https://github.com/spatie/holidays/compare/2.10.2...2.10.3
+
 ## 2.10.2 - 2026-12-18
 
 ### Fixed
