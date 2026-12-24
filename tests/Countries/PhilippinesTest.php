@@ -17,3 +17,10 @@ it('can calculate philippine holidays', function () {
     expect(formatDates($holidays))->toMatchSnapshot();
 
 });
+
+it('celebrates Bonifacio Day on November 30, and on November 27 in 2023', function (string $date) {
+    $holidays = Holidays::for(country: 'ph', year: (int) substr($date, 0, 4));
+
+    expect(findDate($holidays->get(), 'Bonifacio Day')?->format('Y-m-d'))->toBe($date)
+        ->and($holidays->getName($date))->toBe('Bonifacio Day');
+})->with(['2023-11-27', '2024-11-30', '2025-11-30', '2026-11-30', '2027-11-30']);
