@@ -64,9 +64,19 @@ class Wales extends Country
         return [
             Holiday::national('Good Friday', $goodFriday),
             Holiday::national('Easter Monday', $easterMonday),
-            Holiday::national('Spring bank holiday', CarbonImmutable::parse("last monday of may {$year}")),
+            Holiday::national('Spring bank holiday', $this->springBankHoliday($year)),
             Holiday::national('Summer bank holiday', CarbonImmutable::parse("last monday of august {$year}")),
         ];
+    }
+
+    protected function springBankHoliday(int $year): CarbonImmutable
+    {
+        // Moved next to the Platinum Jubilee bank holiday
+        if ($year === 2022) {
+            return new CarbonImmutable('2022-06-02')->startOfDay();
+        }
+
+        return CarbonImmutable::parse("last monday of may {$year}");
     }
 
     /** @return array<Holiday> */

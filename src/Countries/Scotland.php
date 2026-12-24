@@ -64,7 +64,7 @@ class Scotland extends Wales
 
         return [
             Holiday::national('Good Friday', $easter->subDays(2)),
-            Holiday::national('Spring bank holiday', CarbonImmutable::parse("last monday of may {$year}")),
+            Holiday::national('Spring bank holiday', $this->springBankHoliday($year)),
             Holiday::national('Summer bank holiday', CarbonImmutable::parse("first monday of august {$year}")),
         ];
     }
