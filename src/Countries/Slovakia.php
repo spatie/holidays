@@ -36,14 +36,30 @@ class Slovakia extends Country
             $holidays[] = Holiday::national('Deň Ústavy Slovenskej republiky', "{$year}-09-01");
         }
 
-        if ($year > 2024) {
-            $holidays = array_values(array_filter(
-                $holidays,
-                static fn (Holiday $holiday): bool => $holiday->name !== 'Deň boja za slobodu a demokraciu',
-            ));
-        }
+        $workingDays = $this->workingDays($year);
 
-        return $holidays;
+        return array_values(array_filter(
+            $holidays,
+            static fn (Holiday $holiday): bool => ! in_array($holiday->name, $workingDays, true),
+        ));
+    }
+
+    /**
+     * The holidays that are no days off in the given year.
+     *
+     * @return array<string>
+     */
+    protected function workingDays(int $year): array
+    {
+        return match (true) {
+            $year === 2026 => [
+                'Deň víťazstva nad fašizmom',
+                'Sedembolestná Panna Mária',
+                'Deň boja za slobodu a demokraciu',
+            ],
+            $year > 2024 => ['Deň boja za slobodu a demokraciu'],
+            default => [],
+        };
     }
 
     /** @return array<Holiday> */
