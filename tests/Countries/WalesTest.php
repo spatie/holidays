@@ -123,3 +123,10 @@ it('can calculate holidays for 2020', function () {
     expect($holidays)->toBeArray()->not()->toBeEmpty();
     expect(formatDates($holidays))->toMatchSnapshot();
 });
+
+it('moves the spring bank holiday next to the platinum jubilee in 2022', function (string $country) {
+    $holidays = Holidays::for(country: $country, year: 2022)->get();
+
+    expect(findDate($holidays, 'Spring bank holiday')?->toDateString())->toBe('2022-06-02');
+    expect(findDate($holidays, 'Platinum Jubilee bank holiday')?->toDateString())->toBe('2022-06-03');
+})->with(['gb-cym', 'gb-eng', 'gb-sct', 'gb-nir']);
