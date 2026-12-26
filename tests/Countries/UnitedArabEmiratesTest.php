@@ -67,6 +67,6 @@ it('can translate united arab emirates holidays to arabic', function () {
 
     $holidays = Holidays::for(country: 'ae', year: 2025, locale: 'ar')->get();
 
-    expect(findDate($holidays, 'يوم عرفة')?->format('Y-m-d'))->toBe('2025-06-05')
+    expect(findDate($holidays, 'وقفة عرفة')?->format('Y-m-d'))->toBe('2025-06-05')
         ->and(findDate($holidays, 'اليوم الوطني')?->format('Y-m-d'))->toBe('2025-12-01');
 });
