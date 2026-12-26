@@ -103,6 +103,7 @@ use Spatie\Holidays\Countries\Turkey;
 use Spatie\Holidays\Countries\Turkmenistan;
 use Spatie\Holidays\Countries\Uganda;
 use Spatie\Holidays\Countries\Ukraine;
+use Spatie\Holidays\Countries\UnitedArabEmirates;
 use Spatie\Holidays\Countries\UnitedStates;
 use Spatie\Holidays\Countries\Uzbekistan;
 use Spatie\Holidays\Countries\Venezuela;
@@ -216,6 +217,7 @@ final class CountryRegistry
         'tm' => Turkmenistan::class,
         'ug' => Uganda::class,
         'ua' => Ukraine::class,
+        'ae' => UnitedArabEmirates::class,
         'us' => UnitedStates::class,
         'uz' => Uzbekistan::class,
         've' => Venezuela::class,
