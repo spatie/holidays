@@ -31,7 +31,7 @@ class Indonesia extends Country
         $easter = $this->easter($year);
 
         return [
-            Holiday::national('Tahun Baru Imlek', $this->chineseToGregorianDate('01-01', $year)),
+            Holiday::national('Tahun Baru Imlek', $this->chineseNewYear($year)),
             Holiday::national('Jumat Agung', $easter->subDays(2)),
             Holiday::national('Hari Paskah', $easter),
             Holiday::national('Kenaikan Yesus Kristus', $easter->addDays(39)),

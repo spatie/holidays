@@ -61,6 +61,11 @@ it('matches the general holidays gazetted by the hong kong government', function
         '2026-04-06', '2026-04-07', '2026-05-01', '2026-05-25', '2026-06-19', '2026-07-01',
         '2026-09-26', '2026-10-01', '2026-10-19', '2026-12-25', '2026-12-26',
     ]],
+    [2027, [
+        '2027-01-01', '2027-02-06', '2027-02-08', '2027-02-09', '2027-03-26', '2027-03-27',
+        '2027-03-29', '2027-04-05', '2027-05-01', '2027-05-13', '2027-06-09', '2027-07-01',
+        '2027-09-16', '2027-10-01', '2027-10-08', '2027-12-25', '2027-12-27',
+    ]],
 ]);
 
 it('moves a holiday that falls on a sunday to the next free day', function () {
@@ -74,6 +79,11 @@ it('moves a holiday that falls on a sunday to the next free day', function () {
     $holidays = Holidays::for(country: 'hk', year: 2024)->get();
     expect(findDate($holidays, '農曆年初二'))->toBeNull();
     expect(findDate($holidays, '農曆年初四')?->format('Y-m-d'))->toBe('2024-02-13');
+
+    // Lunar New Year's Day 2030 falls on a Sunday and moves past the second and third days.
+    $holidays = Holidays::for(country: 'hk', year: 2030)->get();
+    expect(findDate($holidays, '農曆年初一'))->toBeNull();
+    expect(findDate($holidays, '農曆年初四')?->format('Y-m-d'))->toBe('2030-02-06');
 
     // Ching Ming 2026 falls on a Sunday and has to move past Easter Monday.
     $holidays = Holidays::for(country: 'hk', year: 2026)->get();

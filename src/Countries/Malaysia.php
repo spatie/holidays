@@ -103,10 +103,10 @@ class Malaysia extends Country implements HasRegions
 
         $holidays = [];
 
-        $chineseNewYear1 = $this->chineseToGregorianDate('01-01', $year);
+        $chineseNewYear1 = $this->chineseNewYear($year);
         $holidays[] = Holiday::national('Tahun Baru Cina', $chineseNewYear1);
 
-        $chineseNewYear2 = $this->chineseToGregorianDate('01-02', $year);
+        $chineseNewYear2 = $chineseNewYear1->addDay();
         $holidays[] = Holiday::national('Tahun Baru Cina Hari Kedua', $chineseNewYear2);
 
         $rayaAidilfitri = $this->islamicToGregorianDate('10-01', $year);

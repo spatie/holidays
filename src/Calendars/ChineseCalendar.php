@@ -31,6 +31,33 @@ trait ChineseCalendar
             ->setTimezone(new DateTimeZone($this->chineseCalendarTimezone));
     }
 
+    protected function chineseNewYear(int $year): CarbonImmutable
+    {
+        $date = $this->chineseNewYearDates()[$year] ?? null;
+
+        if ($date === null) {
+            return $this->chineseToGregorianDate('01-01', $year);
+        }
+
+        return new CarbonImmutable("{$year}-{$date}", $this->chineseCalendarTimezone);
+    }
+
+    /**
+     * Chinese New Year in the years ICU gets wrong. The new moon is then less than eight
+     * minutes away from midnight in China, and ICU's calculation isn't that exact.
+     *
+     * @see https://www.hko.gov.hk/en/gts/time/conversion.htm
+     *
+     * @return array<int, string>
+     */
+    protected function chineseNewYearDates(): array
+    {
+        return [
+            2027 => '02-06',
+            2030 => '02-03',
+        ];
+    }
+
     protected function getFormatter(): IntlDateFormatter
     {
         return $this->formatter ??= new IntlDateFormatter(
