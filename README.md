@@ -50,6 +50,8 @@ Outside 2020–2027, Taiwan retains its legacy calculation for compatibility. It
 
 Thailand (`th`) supports 2022–2027 and returns the [holidays of financial institutions announced by the Bank of Thailand](https://www.bot.or.th/en/financial-institutions-holiday.html), including the special holidays that the Cabinet adds to a year. A holiday on a weekend keeps its date, and its substitution day is added as `HolidayType::Observed`. A weekend holiday that got no substitution day is not listed, because no announcement names it. Holidays for one area only, the Eid and Chinese New Year holidays of the southern provinces, and government-office holidays that banks do not observe are not included. Names are in Thai, following the official text of the announcements; pass the `en` locale for English.
 
+The United Arab Emirates (`ae`) supports 2022–2037. Years 2022–2026 follow the dates the government announced for the private sector, including moved and added days off. Later years are estimates: Islamic dates follow the Umm al-Qura calendar, actual dates depend on moon sighting, and the Cabinet may move holidays other than the two Eids. Extra days granted to government employees only are not included.
+
 ## Usage
 
 You can get all holidays for a country by using the `get` method. It returns an array of `Holiday` objects.
