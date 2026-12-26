@@ -1,0 +1,62 @@
+[
+    {
+        "name": "Jour de l'an",
+        "date": "2026-01-01"
+    },
+    {
+        "name": "Jour f\u00e9ri\u00e9 exceptionnel",
+        "date": "2026-01-19"
+    },
+    {
+        "name": "Korit\u00e9",
+        "date": "2026-03-21"
+    },
+    {
+        "name": "F\u00eate de l'Ind\u00e9pendance",
+        "date": "2026-04-04"
+    },
+    {
+        "name": "Lundi de P\u00e2ques",
+        "date": "2026-04-06"
+    },
+    {
+        "name": "F\u00eate du Travail",
+        "date": "2026-05-01"
+    },
+    {
+        "name": "Ascension",
+        "date": "2026-05-14"
+    },
+    {
+        "name": "Lundi de Pentec\u00f4te",
+        "date": "2026-05-25"
+    },
+    {
+        "name": "Tabaski",
+        "date": "2026-05-28"
+    },
+    {
+        "name": "Tamxarit",
+        "date": "2026-06-26"
+    },
+    {
+        "name": "Grand Magal de Touba",
+        "date": "2026-08-02"
+    },
+    {
+        "name": "Assomption",
+        "date": "2026-08-15"
+    },
+    {
+        "name": "Maouloud",
+        "date": "2026-08-26"
+    },
+    {
+        "name": "Toussaint",
+        "date": "2026-11-01"
+    },
+    {
+        "name": "No\u00ebl",
+        "date": "2026-12-25"
+    }
+]

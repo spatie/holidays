@@ -85,6 +85,7 @@ use Spatie\Holidays\Countries\Portugal;
 use Spatie\Holidays\Countries\Romania;
 use Spatie\Holidays\Countries\SaudiArabia;
 use Spatie\Holidays\Countries\Scotland;
+use Spatie\Holidays\Countries\Senegal;
 use Spatie\Holidays\Countries\Serbia;
 use Spatie\Holidays\Countries\Singapore;
 use Spatie\Holidays\Countries\Slovakia;
@@ -198,6 +199,7 @@ final class CountryRegistry
         'ro' => Romania::class,
         'sa' => SaudiArabia::class,
         'gb-sct' => Scotland::class,
+        'sn' => Senegal::class,
         'sr' => Serbia::class,
         'sg' => Singapore::class,
         'sk' => Slovakia::class,
