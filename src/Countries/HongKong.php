@@ -6,10 +6,13 @@ use Carbon\CarbonImmutable;
 use DateTime;
 use DateTimeZone;
 use IntlDateFormatter;
+use Spatie\Holidays\Calendars\ChineseCalendar;
 use Spatie\Holidays\Holiday;
 
 class HongKong extends Country
 {
+    use ChineseCalendar;
+
     protected string $timezone = 'Asia/Hong_Kong';
 
     public function countryCode(): string
@@ -172,20 +175,24 @@ class HongKong extends Country
      */
     protected function lunarHolidays(int $year): array
     {
+        $lunarNewYear = $this->chineseNewYear($year);
+
         $lunarDates = [
-            '農曆年初一' => '01-01',
-            '農曆年初二' => '01-02',
-            '農曆年初三' => '01-03',
             '佛誕' => '04-08',
             '端午節' => '05-05',
             '中秋節翌日' => '08-16',
             '重陽節' => '09-09',
         ];
 
-        return array_map(
-            fn (string $date): ?string => $this->lunarCalendar($date, $year),
-            $lunarDates,
-        );
+        return [
+            '農曆年初一' => $lunarNewYear->toDateString(),
+            '農曆年初二' => $lunarNewYear->addDay()->toDateString(),
+            '農曆年初三' => $lunarNewYear->addDays(2)->toDateString(),
+            ...array_map(
+                fn (string $date): ?string => $this->lunarCalendar($date, $year),
+                $lunarDates,
+            ),
+        ];
     }
 
     /**

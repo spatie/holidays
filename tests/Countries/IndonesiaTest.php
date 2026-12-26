@@ -16,3 +16,12 @@ it('can calculate Indonesia holidays', function () {
 
     expect(formatDates($holidays))->toMatchSnapshot();
 });
+
+it('can calculate Tahun Baru Imlek in years ICU gets wrong', function (int $year, string $expectedDate) {
+    $holidays = Holidays::for(country: 'id', year: $year)->get();
+
+    expect(findDate($holidays, 'Tahun Baru Imlek')?->format('Y-m-d'))->toBe($expectedDate);
+})->with([
+    [2027, '2027-02-06'],
+    [2030, '2030-02-03'],
+]);

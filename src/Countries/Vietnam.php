@@ -54,7 +54,7 @@ class Vietnam extends Country
     /** @return array<Holiday> */
     protected function getLunarNewYearHoliday(int $year): array
     {
-        $firstOfJanInChineseCalendar = $this->chineseToGregorianDate('01-01', $year);
+        $firstOfJanInChineseCalendar = $this->chineseNewYear($year);
 
         return [
             Holiday::national('Ngày Hai Mươi Chín Tết', $firstOfJanInChineseCalendar->subDays(2)),
@@ -64,6 +64,22 @@ class Vietnam extends Country
             Holiday::national('Mùng Ba Tết Âm Lịch', $firstOfJanInChineseCalendar->addDays(2)),
             Holiday::national('Mùng Bốn Tết Âm Lịch', $firstOfJanInChineseCalendar->addDays(3)),
             Holiday::national('Mùng Năm Tết Âm Lịch', $firstOfJanInChineseCalendar->addDays(4)),
+        ];
+    }
+
+    /**
+     * Vietnam's lunar calendar uses UTC+7. There the new moon of February 2030 comes
+     * before midnight, so Tết is a day earlier than Chinese New Year.
+     *
+     * @see https://en.wikipedia.org/wiki/Vietnamese_calendar
+     *
+     * @return array<int, string>
+     */
+    protected function chineseNewYearDates(): array
+    {
+        return [
+            2027 => '02-06',
+            2030 => '02-02',
         ];
     }
 
