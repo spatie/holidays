@@ -13,7 +13,7 @@ class Hungary extends Country
 
     protected function allHolidays(int $year): array
     {
-        return array_merge([
+        $holidays = [
             Holiday::national('Újév', "{$year}-01-01"),
             Holiday::national('1848-as forradalom évfordulója', "{$year}-03-15"),
             Holiday::national('A munka ünnepe', "{$year}-05-01"),
@@ -22,7 +22,13 @@ class Hungary extends Country
             Holiday::national('Mindenszentek', "{$year}-11-01"),
             Holiday::national('Karácsony', "{$year}-12-25"),
             Holiday::national('Karácsony másnapja', "{$year}-12-26"),
-        ], $this->variableHolidays($year));
+        ];
+
+        if ($year >= 2026) {
+            $holidays[] = Holiday::national('Szenteste', "{$year}-12-24");
+        }
+
+        return array_merge($holidays, $this->variableHolidays($year));
     }
 
     /** @return array<Holiday> */
