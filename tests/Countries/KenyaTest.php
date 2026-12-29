@@ -76,3 +76,14 @@ it('calculates October 10th holiday as Moi Day before 2019', function () {
 
     expect(formatDates($holidays))->toMatchSnapshot();
 });
+
+it('observes Jamhuri Day on December 12', function () {
+    // Constitution of Kenya, article 9(3)(c)
+    $holidays = Holidays::for(country: 'ke', year: 2026)->get();
+
+    expect(findDate($holidays, 'Jamhuri Day'))
+        ->toEqual(CarbonImmutable::create(2026, 12, 12));
+
+    expect(Holidays::for(country: 'ke')->isHoliday('2026-12-12'))->toBeTrue();
+    expect(Holidays::for(country: 'ke')->isHoliday('2026-12-01'))->toBeFalse();
+});

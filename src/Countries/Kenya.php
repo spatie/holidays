@@ -19,7 +19,7 @@ class Kenya extends Country
             Holiday::national('Madaraka Day', "{$year}-06-01"),
             Holiday::national($this->getOctober10HolidayName($year), "{$year}-10-10"),
             Holiday::national('Mashujaa Day', "{$year}-10-20"),
-            Holiday::national('Jamhuri Day', "{$year}-12-01"),
+            Holiday::national('Jamhuri Day', "{$year}-12-12"),
             Holiday::national('Christmas', "{$year}-12-25"),
             Holiday::national('Boxing Day', "{$year}-12-26"),
         ], $this->variableHolidays($year));
