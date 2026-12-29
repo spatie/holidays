@@ -17,6 +17,17 @@ it('can calculate vietnamese holidays', function () {
     expect(formatDates($holidays))->toMatchSnapshot();
 });
 
+it('adds the holidays of 27 July and 24 November from their first year', function (int $year, ?string $warInvalidsDay, ?string $cultureDay) {
+    $holidays = Holidays::for(country: 'vn', year: $year, locale: 'en')->get();
+
+    expect(findDate($holidays, 'National Gratitude Day - War Invalids and Martyrs Day')?->format('Y-m-d'))->toBe($warInvalidsDay)
+        ->and(findDate($holidays, 'Vietnam Culture Day')?->format('Y-m-d'))->toBe($cultureDay);
+})->with([
+    [2025, null, null],
+    [2026, null, '2026-11-24'],
+    [2027, '2027-07-27', '2027-11-24'],
+]);
+
 it('can calculate the Lunar New Year holiday', function ($year, $expectedHoliday) {
     CarbonImmutable::setTestNow("{$year}-01-01");
 
