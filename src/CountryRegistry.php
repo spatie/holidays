@@ -62,6 +62,7 @@ use Spatie\Holidays\Countries\Luxembourg;
 use Spatie\Holidays\Countries\Malawi;
 use Spatie\Holidays\Countries\Malaysia;
 use Spatie\Holidays\Countries\Maldives;
+use Spatie\Holidays\Countries\Malta;
 use Spatie\Holidays\Countries\Mexico;
 use Spatie\Holidays\Countries\Moldova;
 use Spatie\Holidays\Countries\Montenegro;
@@ -175,6 +176,7 @@ final class CountryRegistry
         'mw' => Malawi::class,
         'my' => Malaysia::class,
         'mv' => Maldives::class,
+        'mt' => Malta::class,
         'mx' => Mexico::class,
         'md' => Moldova::class,
         'me' => Montenegro::class,
