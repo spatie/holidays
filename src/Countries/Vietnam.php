@@ -40,7 +40,24 @@ class Vietnam extends Country
             $this->getHungKingsFestival($year),
             $this->getLunarNewYearHoliday($year),
             $this->getTheExtraDayForIndependenceDay($year),
+            $this->getWarInvalidsAndCultureDays($year),
         );
+    }
+
+    /** @return array<Holiday> */
+    protected function getWarInvalidsAndCultureDays(int $year): array
+    {
+        $holidays = [];
+
+        if ($year >= 2027) {
+            $holidays[] = Holiday::national('Ngày Tổ Quốc Tri Ân - Ngày Thương Binh, Liệt Sĩ', "{$year}-07-27");
+        }
+
+        if ($year >= 2026) {
+            $holidays[] = Holiday::national('Ngày Văn Hóa Việt Nam', "{$year}-11-24");
+        }
+
+        return $holidays;
     }
 
     /** @return array<Holiday> */
