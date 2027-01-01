@@ -18,6 +18,32 @@ it('can calculate brazil holidays', function () {
     expect(formatDates($holidays))->toMatchSnapshot();
 });
 
+it('includes Dia Nacional de Zumbi e da Consciência Negra only since 2024', function () {
+    CarbonImmutable::setTestNow('2024-01-01');
+
+    expect(Holidays::for('br')->isHoliday('2023-11-20'))->toBeFalse();
+    expect(Holidays::for('br')->isHoliday('2024-11-20'))->toBeTrue();
+    expect(Holidays::for('br')->isHoliday('2027-11-20'))->toBeTrue();
+});
+
+it('keeps Dia da Consciência Negra before 2024 in the states that already had it', function (string $region, int $since) {
+    CarbonImmutable::setTestNow('2024-01-01');
+
+    $lastYear = $since - 1;
+
+    expect(Holidays::for(Brazil::make($region))->isHoliday("{$lastYear}-11-20"))->toBeFalse();
+    expect(Holidays::for(Brazil::make($region))->isHoliday("{$since}-11-20"))->toBeTrue();
+    expect(Holidays::for(Brazil::make($region))->isHoliday('2023-11-20'))->toBeTrue();
+    expect(Holidays::for(Brazil::make('BR-MG'))->isHoliday('2023-11-20'))->toBeFalse();
+})->with([
+    ['BR-AL', 1996],
+    ['BR-AM', 2010],
+    ['BR-AP', 2008],
+    ['BR-MT', 2003],
+    ['BR-RJ', 2002],
+    ['BR-SP', 2023],
+]);
+
 it('does not include state holidays without a region', function () {
     CarbonImmutable::setTestNow('2024-01-01');
 
