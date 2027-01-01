@@ -46,9 +46,40 @@ class Brazil extends Country implements HasRegions
             Holiday::national('Nossa Senhora Aparecida', "{$year}-10-12"),
             Holiday::national('Finados', "{$year}-11-02"),
             Holiday::national('Proclamação da República', "{$year}-11-15"),
-            Holiday::national('Dia Nacional de Zumbi e da Consciência Negra', "{$year}-11-20"),
             Holiday::national('Natal', "{$year}-12-25"),
-        ], $this->variableHolidays($year), $this->regionHolidays($year));
+        ], $this->blackAwarenessDay($year), $this->variableHolidays($year), $this->regionHolidays($year));
+    }
+
+    /**
+     * National holiday since 2024 (Law 14.759/2023), some states had it before.
+     *
+     * @return array<Holiday>
+     */
+    protected function blackAwarenessDay(int $year): array
+    {
+        if ($year >= 2024) {
+            return [
+                Holiday::national('Dia Nacional de Zumbi e da Consciência Negra', "{$year}-11-20"),
+            ];
+        }
+
+        $since = match ($this->region) {
+            'BR-AL' => 1996,
+            'BR-AM' => 2010,
+            'BR-AP' => 2008,
+            'BR-MT' => 2003,
+            'BR-RJ' => 2002,
+            'BR-SP' => 2023,
+            default => null,
+        };
+
+        if ($this->region === null || $since === null || $year < $since) {
+            return [];
+        }
+
+        return [
+            Holiday::regional('Dia da Consciência Negra', "{$year}-11-20", $this->region),
+        ];
     }
 
     /** @return array<Holiday> */
