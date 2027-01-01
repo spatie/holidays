@@ -4,20 +4,32 @@
         "date": "2024-01-01"
     },
     {
+        "name": "D\u00eda de los Santos Reyes",
+        "date": "2024-01-06"
+    },
+    {
         "name": "D\u00eda de la Altagracia",
         "date": "2024-01-21"
     },
     {
         "name": "D\u00eda de Duarte",
-        "date": "2024-01-26"
+        "date": "2024-01-29"
     },
     {
         "name": "D\u00eda de la Independencia",
         "date": "2024-02-27"
     },
     {
+        "name": "Viernes Santo",
+        "date": "2024-03-29"
+    },
+    {
         "name": "D\u00eda del Trabajo",
-        "date": "2024-05-01"
+        "date": "2024-04-29"
+    },
+    {
+        "name": "Corpus Christi",
+        "date": "2024-05-30"
     },
     {
         "name": "D\u00eda de la Restauraci\u00f3n",
@@ -29,7 +41,7 @@
     },
     {
         "name": "D\u00eda de la Constituci\u00f3n",
-        "date": "2024-11-06"
+        "date": "2024-11-04"
     },
     {
         "name": "Navidad",
