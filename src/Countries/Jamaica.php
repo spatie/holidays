@@ -69,7 +69,7 @@ class Jamaica extends Country
     {
         $holiday = $date;
 
-        if ($name === 'Labour Day' && $holiday->isSaturday()) {
+        if ($name === 'Labour Day' && $holiday->isWeekend()) {
             return $holiday->next('monday')->toImmutable();
         }
 
